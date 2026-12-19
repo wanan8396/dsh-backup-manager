@@ -1,0 +1,8 @@
+# Patch layer for @local/backup-manager.
+# One Host row serves the JSON API under /plugins/backup-manager/* and the
+# backup_manager agent tool; the browser half is discovered through
+# `dsh.client` and served at /plugins/@local/backup-manager/client.js.
+- insert:
+    - id: backup-manager
+      name: '@local/backup-manager'
+      config: {}

@@ -1,0 +1,49 @@
+{
+  "name": "@local/backup-manager",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH backup manager: archive source and data folders into tar.gz, upload to WebDAV, browse and manage remote files, restore backups, and drive everything from the backup_manager agent tool.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "host.js",
+    "engine.js",
+    "watch.js",
+    "archive.js",
+    "webdav.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "SKILL.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check host.js && node --check engine.js && node --check watch.js && node --check archive.js && node --check webdav.js && node --check client.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Backup manager",
+    "description": "Adds Backup manager to the sidebar: archives source and data folders into tar.gz files, uploads them to WebDAV, manages remote files and restores backups. Supports automatic backups after project changes settle, exclude rules for build and node_modules, retention and configured schedules. Automatic backups require DSH to remain running with this plugin enabled. The WebDAV password stays in the DSH credential store, never in the settings file. Disabling the plugin keeps the uploaded backups."
+  }
+}
